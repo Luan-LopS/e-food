@@ -23,14 +23,10 @@ export const ContainerUl = styled.main<{home:boolean}>`
 
 export const Card = styled.div<{$home:boolean}>`
     width: ${({ $home }) =>($home  ? '472px': '320px')};
-    max-height: ${({$home}) => ($home ? '398px' : '338px')};
-    height: 100%;
+    height: ${({$home}) => ($home ? '398px' : '338px')};
+    min-height: 100%;
     color: ${({$home})=>($home ? '#E66767': '#FFEBD9')};
     background-color: ${({$home})=> ($home ? '': '#E66767')};
-
-    p{
-        margin-bottom: ${({$home}) => ($home ? '16px' : '8px')};
-    }
 `
 export const CardImg = styled.div<{image: string}>`
     background-image: url(${(props)=>(props.image || '')});
@@ -41,11 +37,17 @@ export const CardImg = styled.div<{image: string}>`
     position: relative
 `
 
-export const CardBody = styled.div`
+export const CardBody = styled.div<{home: boolean}>`
     padding: 8px 8px;
-    border: 1px solid #E66767;
+    border: ${({ home })=> home ? `1px solid #E66767` :  'none'};
     border-top: none;
     margin: 0;
+    position:  relative;
+
+    &.button{
+        position: fixed;
+        bottom:0;
+    }
 `
 
 export const CardHeader = styled.header<{$home:boolean}>`
@@ -59,7 +61,7 @@ export const CardHeader = styled.header<{$home:boolean}>`
 export const P = styled.p`
     font-size: 14px;
     font-weight: 400;
-    margin-bottom: ;
     line-height: 20px;
     letter-spacing: 0;
+    padding: 8px 0 12px 0;
 `

@@ -1,10 +1,20 @@
+import Loader from '../../Components/Loader'
 import Restaurent from '../../Components/Restaurant'
 import { ContainerUl } from '../../GlobalStyles'
-import { useRestaurents } from '../../Models/Dados'
+import { useGetRestaurantQuery } from '../../Models/api'
 
 
 const Container = () =>{
-    const { restaurants } = useRestaurents() 
+    const {data: restaurants, isLoading, error} = useGetRestaurantQuery()
+
+    if(isLoading){
+      return <Loader />
+    }
+
+    if(error || !restaurants){
+      return <p>Erro</p>
+    }
+
     return(
       <ContainerUl home={true}>
           {restaurants.map((item)=>(

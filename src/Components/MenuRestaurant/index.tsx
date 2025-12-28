@@ -16,16 +16,16 @@ interface Props {
 const MenuItem = ({ descricao, ...items }: Props) => {
 
     const description =(descricao:string)=>{
-        if (descricao.length > 170){
-            return descricao.slice(0, 170)+'...'
+        if (descricao.length > 150){
+            return descricao.slice(0, 120)+'...'
         }
         return descricao
     }
-
+    
     return(
         <Card $home={false}>
                 <CardImg image={items.foto}/>
-                <CardBody>
+                <CardBody home={false}>
                     <CardHeader $home={false}>
                         <h3>{items.nome}</h3>
                     </CardHeader>

@@ -19,15 +19,3 @@ export interface RestaurentModel {
     capa: string
     cardapio: FoodItems[]
 }
-
-export const useRestaurents =  ()=>{
-  const [restaurants, setRestaurant] = useState<RestaurentModel[]>([])
-
-  useEffect(()=>{
-    fetch('https://api-ebac.vercel.app/api/efood/restaurantes')
-    .then((res)=>res.json())
-    .then((res)=> setRestaurant(res))
-  },[])
-
-  return { restaurants }
-}

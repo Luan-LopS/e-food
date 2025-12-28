@@ -1,17 +1,24 @@
 import { ContainerUl } from '../../GlobalStyles'
 import { useParams } from 'react-router-dom'
 import MenuItem from '../../Components/MenuRestaurant'
-import { useRestaurents } from '../../Models/Dados'
 import Button  from '../../Components/Button/'
 import { useState } from 'react'
 import Modal from '../../Components/Modal'
+import { useGetRestaurantQuery } from '../../Models/api'
+import Loader from '../../Components/Loader'
 
 const ContainerMenu  =()=>{
     const { id } = useParams()
-    const { restaurants } = useRestaurents()
-    const restaurente = restaurants.find(r=>r.id === Number(id))
+    const { data: restaurants, isError, isLoading } = useGetRestaurantQuery()
     const [modal, setModal] = useState<number | null>(null)
+
+    if(isLoading)return <Loader />
+
+    if(isError || !restaurants) return <p>Erro</p>
+
+    const restaurente = restaurants.find(r=>r.id === Number(id))
     const cardapio = restaurente?.cardapio.find(r=>r.id === modal)
+
 
     return(
         <ContainerUl home={false}>

@@ -3,11 +3,13 @@ import { Overlay, CartContainer, CartPrice, CartImg, CartContent, Trash } from '
 import trash from '../../Assets/image/lixeira-de-reciclagem.png'
 import { useDispatch, useSelector } from "react-redux"
 import { RootReducer } from "../../store"
-import {close, remove} from '../../store/reducers/cart'
+import {close, remove, nextStep} from '../../store/reducers/cart'
 import {formatPrice} from '../Modal/index'
+import Switch from "../Checkout"
+
 
 const Cart  = ()=>{
-    const { isOpen, items } = useSelector((state: RootReducer)=>state.cart)
+    const { isOpen, items, checkout } = useSelector((state: RootReducer)=>state.cart)
     const dispatch = useDispatch()
     const isClose =  () =>{
         dispatch(close())
@@ -20,11 +22,17 @@ const Cart  = ()=>{
         return items.reduce((total, item)=> total + item.preco, 0)
     }
 
+    const checkoutStep =()=>{
+        dispatch(nextStep("checkout"))
+    }
+
     return(
         <CartContainer className={isOpen ? 'is-open': ''}>
             <Overlay onClick={isClose}/>
             <CartContent>
-                <ul>
+                {checkout.step === 'cart' ? (
+                <>
+                    <ul>
                     {items.map((item)=> (
                     <CartImg key={item.id}>
                         <img src={item.foto} alt="" />
@@ -40,7 +48,9 @@ const Cart  = ()=>{
                     <p>Valor total</p>
                     <p>{formatPrice(getTotal(items))}</p>
                 </CartPrice>
-                <Button variant="default">Continuar com  entrega</Button>
+                <Button variant="default" onClick={checkoutStep}>Continuar com  entrega</Button>
+                </>
+                ):( <Switch />)}
             </CartContent>
         </CartContainer>
     )

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Card, CardHeader, P, CardBody } from '../../GlobalStyles'
-import { CardImg } from './styles'
+import { Card, CardHeader, P, CardBody, CardImg } from '../../GlobalStyles'
 import star from '../../Assets/image/star.png'
 import Button from '../Button'
 import Tag from '../Tag'
@@ -16,9 +15,9 @@ type Props = {
     home?:boolean
 }
 
-const Restaurent = ({id, title, image, descricao, rating, home, emphasis, type}: Props) =>{
+const Restaurent = ({id, title, image, descricao, rating, emphasis, type}: Props) =>{
     const description = (descricao: string)=>{
-        if (descricao.length > 272 ){
+        if (descricao.length > 262 ){
             return descricao.slice(0, 250)+'...'
         } 
         return descricao
@@ -30,7 +29,7 @@ const Restaurent = ({id, title, image, descricao, rating, home, emphasis, type}:
             <CardImg image={image} >
                 <Tag typeFood={type} emphasis={emphasis}/>
             </CardImg>
-            <CardBody>
+            <CardBody home>
                 <CardHeader $home={true}>
                     <h3>{title} </h3>
                     <span>{rating} <img src={star} alt={star}/></span>
